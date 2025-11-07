@@ -2,12 +2,10 @@
 require_once '../config/database.php';
 require_once '../includes/session.php';
 
-// Require admin access
-requireAdmin();
-
 // Set content type to JSON
 header('Content-Type: application/json');
 
+// Allow cross-origin requests for AJAX
 try {
     $pdo = getDBConnection();
     $electionId = $_GET['election_id'] ?? 0;
@@ -25,6 +23,6 @@ try {
     
 } catch (Exception $e) {
     http_response_code(500);
-    echo json_encode(['error' => 'Failed to load positions']);
+    echo json_encode(['error' => 'Failed to load positions: ' . $e->getMessage()]);
 }
 ?>

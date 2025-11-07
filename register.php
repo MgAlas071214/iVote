@@ -71,14 +71,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <i class="fas fa-user-check text-danger me-2 mt-1"></i>
                         <div>
                             <div class="fw-bold mb-1">Account Already Exists</div>
-                            <p class="mb-2">We found an account with this email and ID number.</p>
-                            <div class="small text-muted mb-2">
-                                <strong>Name:</strong> ' . htmlspecialchars($existingUser['first_name'] . ' ' . $existingUser['last_name']) . '<br>
-                                <strong>Email:</strong> ' . htmlspecialchars($existingUser['email']) . '
+                            <p class="mb-2">This email and ID number are already registered to an existing account.</p>
+                            <div class="alert alert-info py-2 mb-2">
+                                <small><strong>Existing Account:</strong> ' . htmlspecialchars($existingUser['first_name'] . ' ' . $existingUser['last_name']) . ' (' . htmlspecialchars($existingUser['email']) . ')</small>
                             </div>
                             <div class="d-flex flex-wrap gap-2">
                                 <a href="login.php" class="btn btn-success btn-sm">
-                                    <i class="fas fa-sign-in-alt"></i> Login
+                                    <i class="fas fa-sign-in-alt"></i> Login to Existing Account
                                 </a>
                                 <a href="login.php#forgot-password" class="btn btn-outline-secondary btn-sm">
                                     <i class="fas fa-key"></i> Reset Password
@@ -92,34 +91,42 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <i class="fas fa-envelope-open text-danger me-2 mt-1"></i>
                         <div>
                             <div class="fw-bold mb-1">Email Already Registered</div>
-                            <p class="mb-2">The email address <strong>' . htmlspecialchars($email) . '</strong> is already associated with an account.</p>
-                            <ul class="mb-2 small text-muted">
-                                <li>Try logging in with your existing password.</li>
-                                <li>If you forgot your password, reset it below.</li>
-                                <li>If this isn\'t your email, update the field and try again.</li>
-                            </ul>
+                            <p class="mb-2">The email address <strong>' . htmlspecialchars($email) . '</strong> is already in use by another account.</p>
+                            <div class="alert alert-warning py-2 mb-2">
+                                <small><i class="fas fa-info-circle"></i> If this is your email, you may already have an account.</small>
+                            </div>
                             <div class="d-flex flex-wrap gap-2">
                                 <a href="login.php" class="btn btn-primary btn-sm">
-                                    <i class="fas fa-sign-in-alt"></i> Login
+                                    <i class="fas fa-sign-in-alt"></i> Login Instead
                                 </a>
                                 <a href="login.php#forgot-password" class="btn btn-outline-secondary btn-sm">
-                                    <i class="fas fa-key"></i> Reset Password
+                                    <i class="fas fa-key"></i> Forgot Password?
                                 </a>
+                                <button type="button" class="btn btn-outline-primary btn-sm" onclick="document.getElementById(\'email\').value=\'\'; document.getElementById(\'email\').focus();">
+                                    <i class="fas fa-edit"></i> Use Different Email
+                                </button>
                             </div>
                         </div>
                       </div>';
         } elseif ($idExists) {
-            $error = '<strong>ID Number Already Registered!</strong><br>
-                     The ID number <strong>' . htmlspecialchars($id_number) . '</strong> is already registered to another account.<br>
-                     <small class="text-muted">If this is your account, please login with your registered email.</small><br>
-                     <div class="mt-2">
-                         <a href="login.php" class="btn btn-primary btn-sm me-2">
-                             <i class="fas fa-sign-in-alt"></i> Login Instead
-                         </a>
-                         <a href="login.php#forgot-password" class="btn btn-outline-secondary btn-sm">
-                             <i class="fas fa-key"></i> Forgot Password?
-                         </a>
-                     </div>';            
+            $error = '<div class="d-flex align-items-start">
+                        <i class="fas fa-id-card text-danger me-2 mt-1"></i>
+                        <div>
+                            <div class="fw-bold mb-1">ID Number Already Registered</div>
+                            <p class="mb-2">The ID number <strong>' . htmlspecialchars($id_number) . '</strong> is already registered to another account.</p>
+                            <div class="alert alert-warning py-2 mb-2">
+                                <small><i class="fas fa-info-circle"></i> Each student can only have one account.</small>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2">
+                                <a href="login.php" class="btn btn-primary btn-sm me-2">
+                                    <i class="fas fa-sign-in-alt"></i> Login to Your Account
+                                </a>
+                                <a href="login.php#forgot-password" class="btn btn-outline-secondary btn-sm">
+                                    <i class="fas fa-key"></i> Forgot Your Password?
+                                </a>
+                            </div>
+                        </div>
+                      </div>';            
         } else {
                 // Hash password and insert user
                 $hashed_password = PasswordSecurity::hash($password);
@@ -150,14 +157,19 @@ include 'includes/header.php';
             <div class="card-body">
                 <?php if ($error): ?>
                     <div class="alert alert-danger">
-                        <?php 
-                        // Check if error contains HTML (enhanced feedback)
-                        if (strpos($error, '<') !== false) {
-                            echo $error; // Allow HTML for enhanced feedback
-                        } else {
-                            echo htmlspecialchars($error); // Escape plain text errors
-                        }
-                        ?>
+                        <div class="d-flex align-items-start">
+                            <i class="fas fa-exclamation-triangle me-2 mt-1"></i>
+                            <div>
+                                <?php 
+                                // Check if error contains HTML (enhanced feedback)
+                                if (strpos($error, '<') !== false) {
+                                    echo $error; // Allow HTML for enhanced feedback
+                                } else {
+                                    echo htmlspecialchars($error); // Escape plain text errors
+                                }
+                                ?>
+                            </div>
+                        </div>
                     </div>
                 <?php endif; ?>
                 
@@ -176,6 +188,7 @@ include 'includes/header.php';
                         <input type="text" class="form-control" id="id_number" name="id_number" 
                                value="<?php echo htmlspecialchars($_POST['id_number'] ?? ''); ?>" 
                                required>
+                        <div class="form-text" id="id_number_status"></div>
                         <div class="invalid-feedback">
                             Please enter your ID number.
                         </div>
@@ -228,6 +241,7 @@ include 'includes/header.php';
                         <input type="email" class="form-control" id="email" name="email" 
                                value="<?php echo htmlspecialchars($_POST['email'] ?? ''); ?>" 
                                required>
+                        <div class="form-text" id="email_status"></div>
                         <div class="invalid-feedback">
                             Please enter a valid email address.
                         </div>
@@ -328,6 +342,155 @@ include 'includes/header.php';
         </div>
     </div>
 </div>
+
+<script>
+// Real-time availability checking
+document.addEventListener('DOMContentLoaded', function() {
+    const emailField = document.getElementById('email');
+    const idNumberField = document.getElementById('id_number');
+    const emailStatus = document.getElementById('email_status');
+    const idNumberStatus = document.getElementById('id_number_status');
+    
+    let emailTimeout, idTimeout;
+    
+    // Email availability check
+    emailField.addEventListener('input', function() {
+        clearTimeout(emailTimeout);
+        const email = this.value.trim();
+        
+        if (email.length < 3) {
+            emailStatus.innerHTML = '';
+            return;
+        }
+        
+        if (!isValidEmail(email)) {
+            emailStatus.innerHTML = '<span class="text-danger"><i class="fas fa-times-circle"></i> Invalid email format</span>';
+            return;
+        }
+        
+        emailTimeout = setTimeout(() => {
+            checkAvailability('email', email, emailStatus);
+        }, 500);
+    });
+    
+    // ID Number availability check
+    idNumberField.addEventListener('input', function() {
+        clearTimeout(idTimeout);
+        const idNumber = this.value.trim();
+        
+        if (idNumber.length < 3) {
+            idNumberStatus.innerHTML = '';
+            return;
+        }
+        
+        idTimeout = setTimeout(() => {
+            checkAvailability('id_number', idNumber, idNumberStatus);
+        }, 500);
+    });
+    
+    function checkAvailability(field, value, statusElement) {
+        statusElement.innerHTML = '<span class="text-muted"><i class="fas fa-spinner fa-spin"></i> Checking...</span>';
+        
+        // Create URL with parameters instead of headers to avoid CORS issues
+        const url = `check_availability.php?field=${field}&value=${encodeURIComponent(value)}&t=${Date.now()}`;
+        
+        fetch(url, {
+            method: 'GET',
+            headers: {
+                'Accept': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            cache: 'no-cache'
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+            }
+            return response.json();
+        })
+        .then(data => {
+            if (data.error) {
+                statusElement.innerHTML = `<span class="text-danger"><i class="fas fa-exclamation-triangle"></i> ${data.error}</span>`;
+            } else if (data.available) {
+                statusElement.innerHTML = `<span class="text-success"><i class="fas fa-check-circle"></i> ${data.message}</span>`;
+            } else {
+                statusElement.innerHTML = `<span class="text-danger"><i class="fas fa-times-circle"></i> ${data.message}</span>`;
+                if (data.existing_user) {
+                    statusElement.innerHTML += `<br><small class="text-muted">Registered to: ${data.existing_user.name}</small>`;
+                }
+            }
+        })
+        .catch(error => {
+            console.error('Availability check failed:', error);
+            statusElement.innerHTML = `<span class="text-warning"><i class="fas fa-exclamation-triangle"></i> Check failed: ${error.message}</span>`;
+        });
+    }
+    
+    function isValidEmail(email) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
+    }
+});
+
+// Password confirmation validation
+document.addEventListener('DOMContentLoaded', function() {
+    const password = document.getElementById('password');
+    const confirmPassword = document.getElementById('confirm_password');
+    const passwordMatchHint = document.getElementById('passwordMatchHint');
+    
+    function checkPasswordMatch() {
+        if (confirmPassword.value === '') {
+            passwordMatchHint.className = 'badge bg-secondary';
+            passwordMatchHint.textContent = 'Passwords must match';
+            return;
+        }
+        
+        if (password.value === confirmPassword.value) {
+            passwordMatchHint.className = 'badge bg-success';
+            passwordMatchHint.textContent = '✓ Passwords match';
+        } else {
+            passwordMatchHint.className = 'badge bg-danger';
+            passwordMatchHint.textContent = '✗ Passwords do not match';
+        }
+    }
+    
+    password.addEventListener('input', checkPasswordMatch);
+    confirmPassword.addEventListener('input', checkPasswordMatch);
+});
+
+// Form validation enhancement
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('form');
+    
+    form.addEventListener('submit', function(event) {
+        const emailStatus = document.getElementById('email_status');
+        const idNumberStatus = document.getElementById('id_number_status');
+        
+        // Check if availability warnings are present
+        if (emailStatus && emailStatus.innerHTML.includes('already registered')) {
+            event.preventDefault();
+            emailStatus.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            emailStatus.style.animation = 'shake 0.5s';
+            return false;
+        }
+        
+        if (idNumberStatus && idNumberStatus.innerHTML.includes('already registered')) {
+            event.preventDefault();
+            idNumberStatus.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            idNumberStatus.style.animation = 'shake 0.5s';
+            return false;
+        }
+    });
+});
+</script>
+
+<style>
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+</style>
 
 <!-- Terms and Conditions Modal -->
 <div class="modal fade" id="termsModal" tabindex="-1">
