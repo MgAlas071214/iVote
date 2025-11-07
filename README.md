@@ -1,4 +1,4 @@
-# Online Voting System (Enhanced)
+# Online Voting System 
 
 A secure, feature-rich online voting system built with PHP, MySQL, and Bootstrap. This enhanced version includes comprehensive security improvements, performance optimizations, and better user experience.
 
