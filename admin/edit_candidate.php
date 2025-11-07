@@ -83,13 +83,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         
         if (empty($error)) {
-            // Check for duplicate candidate in the same position (excluding current candidate)
-            $checkStmt = $pdo->prepare("SELECT COUNT(*) FROM candidates WHERE position_id = ? AND name = ? AND id != ?");
-            $checkStmt->execute([$position_id, $name, $candidateId]);
+            // Check for duplicate candidate scoped by position and section (excluding current candidate)
+            $checkStmt = $pdo->prepare("SELECT COUNT(*) FROM candidates WHERE election_id = ? AND position_id = ? AND name = ? AND COALESCE(college, '') = COALESCE(?, '') AND COALESCE(year_section, '') = COALESCE(?, '') AND id != ?");
+            $checkStmt->execute([$election_id, $position_id, $name, $college, $year_section, $candidateId]);
             $duplicateCount = $checkStmt->fetchColumn();
             
             if ($duplicateCount > 0) {
-                $error = 'A candidate with this name already exists for the selected position.';
+                $error = 'A candidate with this name already exists for this position and section.';
             } else {
                 $stmt = $pdo->prepare("
                     UPDATE candidates SET 
@@ -352,9 +352,9 @@ include '../includes/header.php';
             </div>
             <div class="card-body">
                 <p class="small text-muted">
-                    <strong>Position-Based Duplicates:</strong><br>
-                    • Candidate names must be unique within each position<br>
-                    • Multiple candidates can have the same name in different positions<br>
+                    <strong>Duplicate Names Policy:</strong><br>
+                    • Names must be unique within a position for the same college/year section<br>
+                    • Same names are allowed across different college/year sections<br>
                     • Changing election will reset position selection
                 </p>
             </div>

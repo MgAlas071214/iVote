@@ -233,21 +233,11 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         }
         
-        // Password validation - different rules for login vs registration
+        // Password validation: allow any non-empty value (handled by 'required' attribute)
+        // No additional client-side strength or length checks for registration.
+        // Change password page still uses native minlength in its own markup.
         if (field.type === 'password' && value) {
-            // Check if we're in a login form
-            const isLoginForm = field.closest('.login-form') !== null;
-            
-            if (isLoginForm) {
-                // For login, just check if password is not empty (already handled by required attribute)
-                // No additional validation needed for login
-            } else {
-                // For registration and other forms, apply stricter validation
-                if (value.length < 6) {
-                    isValid = false;
-                    errorMessage = 'Password must be at least 6 characters long.';
-                }
-            }
+            // Intentionally no-op to avoid enforcing strength here.
         }
         
         // Confirm password validation

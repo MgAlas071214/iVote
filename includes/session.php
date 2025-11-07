@@ -17,12 +17,26 @@ if (session_status() === PHP_SESSION_NONE) {
     if (!isset($_SESSION['last_regeneration'])) {
         $_SESSION['last_regeneration'] = time();
     } elseif (time() - $_SESSION['last_regeneration'] > 300) { // 5 minutes
+        // Keep the old ID to sync DB record
+        $old_session_id = session_id();
         session_regenerate_id(true);
         $_SESSION['last_regeneration'] = time();
-        
+
         // Update session hash after regeneration
         if (isset($_SESSION['user_id'])) {
             $_SESSION['session_hash'] = hash('sha256', $_SESSION['user_id'] . $_SERVER['HTTP_USER_AGENT'] . session_id());
+
+            // Sync regenerated session ID to user_sessions table
+            try {
+                $pdo = getDBConnection();
+                if ($pdo) {
+                    $stmt = $pdo->prepare("UPDATE user_sessions SET id = ? WHERE id = ? AND user_id = ?");
+                    $stmt->execute([session_id(), $old_session_id, $_SESSION['user_id']]);
+                }
+            } catch (Throwable $e) {
+                // Log and continue; do not break user flow
+                error_log('Session ID sync on regeneration failed: ' . $e->getMessage());
+            }
         }
     }
     
@@ -65,10 +79,24 @@ function isLoggedIn() {
         $stmt->execute([session_id(), $_SESSION['user_id']]);
         
         if (!$stmt->fetch()) {
-            // Session not found in database or expired
-            error_log('Session validation: Session not found in database for user ' . $_SESSION['user_id']);
-            logoutUser();
-            return false;
+            // Session not found: attempt self-healing upsert (handles recent ID regeneration)
+            try {
+                $expires_at = date('Y-m-d H:i:s', time() + 3600); // 1 hour
+                $upsert = $pdo->prepare("INSERT INTO user_sessions (id, user_id, ip_address, user_agent, expires_at) VALUES (?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE last_activity = CURRENT_TIMESTAMP, expires_at = ?");
+                $upsert->execute([
+                    session_id(),
+                    $_SESSION['user_id'],
+                    $_SESSION['ip_address'] ?? ($_SERVER['REMOTE_ADDR'] ?? 'unknown'),
+                    $_SESSION['user_agent'] ?? ($_SERVER['HTTP_USER_AGENT'] ?? 'unknown'),
+                    $expires_at,
+                    $expires_at
+                ]);
+                // Proceed as logged-in after upsert
+            } catch (Throwable $healEx) {
+                error_log('Session self-heal failed: ' . $healEx->getMessage());
+                logoutUser();
+                return false;
+            }
         }
         
         // Update last activity in database

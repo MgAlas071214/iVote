@@ -110,8 +110,7 @@ function initDatabase() {
             slogan VARCHAR(255),
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
             FOREIGN KEY (election_id) REFERENCES elections(id) ON DELETE CASCADE,
-            FOREIGN KEY (position_id) REFERENCES positions(id) ON DELETE CASCADE,
-            UNIQUE KEY unique_candidate_per_position (election_id, position_id, name)
+            FOREIGN KEY (position_id) REFERENCES positions(id) ON DELETE CASCADE
         );
         
         CREATE TABLE IF NOT EXISTS votes (
@@ -166,6 +165,18 @@ function initDatabase() {
         ";
         
         $pdo->exec($sql);
+
+        // Ensure any legacy unique constraint on candidates is dropped to allow duplicate names
+        try {
+            $idxStmt = $pdo->query("SHOW INDEX FROM candidates WHERE Key_name = 'unique_candidate_per_position'");
+            $indexes = $idxStmt->fetchAll(PDO::FETCH_ASSOC);
+            if (!empty($indexes)) {
+                $pdo->exec("ALTER TABLE candidates DROP INDEX unique_candidate_per_position");
+            }
+        } catch (PDOException $e) {
+            // Log and continue if dropping index fails in certain environments
+            error_log('Candidates unique index drop skipped: ' . $e->getMessage());
+        }
         
         // Ensure default admin exists with credentials: email 'admin@ovs.com' and password 'admin123'
         require_once __DIR__ . '/../includes/security.php';

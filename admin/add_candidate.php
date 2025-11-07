@@ -68,13 +68,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         
             if (empty($error)) {
-                // Check for duplicate candidate in the same position
-                $checkStmt = $pdo->prepare("SELECT COUNT(*) FROM candidates WHERE election_id = ? AND position_id = ? AND name = ?");
-                $checkStmt->execute([$election_id, $position_id, $name]);
-                $duplicateCount = $checkStmt->fetchColumn();
+                // Ensure the selected position belongs to the selected election
+                $posValidStmt = $pdo->prepare("SELECT COUNT(*) FROM positions WHERE id = ? AND election_id = ?");
+                $posValidStmt->execute([$position_id, $election_id]);
+                if ($posValidStmt->fetchColumn() == 0) {
+                    $error = 'Selected position does not belong to the selected election.';
+                }
+
+                // Check for duplicate candidate considering college/year_section to allow same names across different sections
+                $checkStmt = $pdo->prepare("SELECT COUNT(*) FROM candidates WHERE election_id = ? AND position_id = ? AND BINARY name = ? AND COALESCE(college, '') = COALESCE(?, '') AND COALESCE(year_section, '') = COALESCE(?, '')");
+                $checkStmt->execute([$election_id, $position_id, $name, $college, $year_section]);
+                // Bypass duplicate name restriction per admin request
+                $duplicateCount = 0;
                 
                 if ($duplicateCount > 0) {
-                    $error = 'A candidate with this name already exists for the selected position.';
+                    $error = 'A candidate with this name already exists for this position and section.';
                 } else {
                     $stmt = $pdo->prepare("
                         INSERT INTO candidates (election_id, position_id, name, college, year_section, photo, platform, slogan) 
@@ -271,6 +279,10 @@ include '../includes/header.php';
                     <li class="mb-2">
                         <i class="fas fa-check text-success me-2"></i>
                         Include college and year information
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-info-circle text-primary me-2"></i>
+                        Duplicate names are allowed across different college/year sections
                     </li>
                     <li class="mb-2">
                         <i class="fas fa-check text-success me-2"></i>

@@ -9,6 +9,9 @@ redirectByRole();
 $error = '';
 $success = '';
 
+// Ensure CSRF token exists before rendering the form
+generateCSRFToken();
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Validate CSRF token
     if (!validateCSRFToken($_POST['csrf_token'] ?? '')) {
@@ -33,8 +36,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $error = 'Please enter a valid email address.';
         } elseif (!InputValidator::validateIdNumber($id_number)) {
             $error = 'ID number must be 5-20 characters long and contain only letters, numbers, and hyphens.';
-        } elseif (!InputValidator::validatePassword($password)) {
-            $error = 'Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, and one number.';
         } elseif ($password !== $confirm_password) {
             $error = 'Passwords do not match.';
         } else {
@@ -66,29 +67,47 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         
         if ($sameUser) {
-            $error = '<strong>Account Already Exists!</strong><br>
-                     You already have an account with this email and ID number.<br>
-                     <strong>Name:</strong> ' . htmlspecialchars($existingUser['first_name'] . ' ' . $existingUser['last_name']) . '<br>
-                     <strong>Email:</strong> ' . htmlspecialchars($existingUser['email']) . '<br>
-                     <div class="mt-2">
-                         <a href="login.php" class="btn btn-success btn-sm me-2">
-                             <i class="fas fa-sign-in-alt"></i> Login to Your Account
-                         </a>
-                         <a href="login.php#forgot-password" class="btn btn-outline-secondary btn-sm">
-                             <i class="fas fa-key"></i> Forgot Password?
-                         </a>
-                     </div>';
+            $error = '<div class="d-flex align-items-start">
+                        <i class="fas fa-user-check text-danger me-2 mt-1"></i>
+                        <div>
+                            <div class="fw-bold mb-1">Account Already Exists</div>
+                            <p class="mb-2">We found an account with this email and ID number.</p>
+                            <div class="small text-muted mb-2">
+                                <strong>Name:</strong> ' . htmlspecialchars($existingUser['first_name'] . ' ' . $existingUser['last_name']) . '<br>
+                                <strong>Email:</strong> ' . htmlspecialchars($existingUser['email']) . '
+                            </div>
+                            <div class="d-flex flex-wrap gap-2">
+                                <a href="login.php" class="btn btn-success btn-sm">
+                                    <i class="fas fa-sign-in-alt"></i> Login
+                                </a>
+                                <a href="login.php#forgot-password" class="btn btn-outline-secondary btn-sm">
+                                    <i class="fas fa-key"></i> Reset Password
+                                </a>
+                                <a href="contact.php" class="btn btn-link btn-sm text-decoration-none">Need help?</a>
+                            </div>
+                        </div>
+                      </div>';
         } elseif ($emailExists) {
-            $error = '<strong>Email Already Registered!</strong><br>
-                     The email address <strong>' . htmlspecialchars($email) . '</strong> is already associated with an account.<br>
-                     <div class="mt-2">
-                         <a href="login.php" class="btn btn-primary btn-sm me-2">
-                             <i class="fas fa-sign-in-alt"></i> Login Instead
-                         </a>
-                         <a href="login.php#forgot-password" class="btn btn-outline-secondary btn-sm">
-                             <i class="fas fa-key"></i> Forgot Password?
-                         </a>
-                     </div>';
+            $error = '<div class="d-flex align-items-start">
+                        <i class="fas fa-envelope-open text-danger me-2 mt-1"></i>
+                        <div>
+                            <div class="fw-bold mb-1">Email Already Registered</div>
+                            <p class="mb-2">The email address <strong>' . htmlspecialchars($email) . '</strong> is already associated with an account.</p>
+                            <ul class="mb-2 small text-muted">
+                                <li>Try logging in with your existing password.</li>
+                                <li>If you forgot your password, reset it below.</li>
+                                <li>If this isn\'t your email, update the field and try again.</li>
+                            </ul>
+                            <div class="d-flex flex-wrap gap-2">
+                                <a href="login.php" class="btn btn-primary btn-sm">
+                                    <i class="fas fa-sign-in-alt"></i> Login
+                                </a>
+                                <a href="login.php#forgot-password" class="btn btn-outline-secondary btn-sm">
+                                    <i class="fas fa-key"></i> Reset Password
+                                </a>
+                            </div>
+                        </div>
+                      </div>';
         } elseif ($idExists) {
             $error = '<strong>ID Number Already Registered!</strong><br>
                      The ID number <strong>' . htmlspecialchars($id_number) . '</strong> is already registered to another account.<br>
@@ -100,7 +119,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                          <a href="login.php#forgot-password" class="btn btn-outline-secondary btn-sm">
                              <i class="fas fa-key"></i> Forgot Password?
                          </a>
-                     </div>';
+                     </div>';            
         } else {
                 // Hash password and insert user
                 $hashed_password = PasswordSecurity::hash($password);
@@ -254,22 +273,31 @@ include 'includes/header.php';
                     
                     <div class="mb-3">
                         <label for="password" class="form-label">Password</label>
-                        <input type="password" class="form-control" id="password" name="password" 
-                               required minlength="6">
-                        <div class="invalid-feedback">
-                            Password must be at least 6 characters long.
+                        <div class="input-group">
+                            <input type="password" class="form-control" id="password" name="password" required>
+                            <button type="button" class="btn btn-outline-secondary" id="togglePassword" aria-label="Show or hide password">
+                                <i class="fas fa-eye"></i>
+                            </button>
                         </div>
-                        <div class="form-text">
-                            <span id="passwordStrength" class="badge">Password strength</span>
+                        <div class="invalid-feedback">
+                            Please enter a password.
                         </div>
                     </div>
                     
                     <div class="mb-3">
                         <label for="confirm_password" class="form-label">Confirm Password</label>
-                        <input type="password" class="form-control" id="confirm_password" 
-                               name="confirm_password" required>
+                        <div class="input-group">
+                            <input type="password" class="form-control" id="confirm_password" 
+                                   name="confirm_password" required aria-describedby="confirmHelp">
+                            <button type="button" class="btn btn-outline-secondary" id="toggleConfirmPassword" aria-label="Show or hide confirm password">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
                         <div class="invalid-feedback">
                             Please confirm your password.
+                        </div>
+                        <div class="form-text" id="confirmHelp">
+                            <span id="passwordMatchHint" class="badge bg-secondary">Passwords must match</span>
                         </div>
                     </div>
                     
@@ -343,6 +371,11 @@ function capitalizeFirstLetter(str) {
 // Add event listeners for name fields
 document.addEventListener('DOMContentLoaded', function() {
     const nameFields = ['first_name', 'middle_name', 'last_name'];
+    const password = document.getElementById('password');
+    const confirmPassword = document.getElementById('confirm_password');
+    const matchHint = document.getElementById('passwordMatchHint');
+    const togglePasswordBtn = document.getElementById('togglePassword');
+    const toggleConfirmBtn = document.getElementById('toggleConfirmPassword');
     
     nameFields.forEach(function(fieldId) {
         const field = document.getElementById(fieldId);
@@ -366,6 +399,41 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         }
     });
+
+    // Password visibility toggles
+    if (togglePasswordBtn && password) {
+        togglePasswordBtn.addEventListener('click', function() {
+            const isHidden = password.type === 'password';
+            password.type = isHidden ? 'text' : 'password';
+            this.innerHTML = isHidden ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
+        });
+    }
+
+    if (toggleConfirmBtn && confirmPassword) {
+        toggleConfirmBtn.addEventListener('click', function() {
+            const isHidden = confirmPassword.type === 'password';
+            confirmPassword.type = isHidden ? 'text' : 'password';
+            this.innerHTML = isHidden ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
+        });
+    }
+
+    function updateMatch() {
+        if (!matchHint) return;
+        const matches = password.value && confirmPassword.value && password.value === confirmPassword.value;
+        matchHint.textContent = matches ? 'Passwords match' : 'Passwords must match';
+        matchHint.className = 'badge ' + (matches ? 'bg-success' : 'bg-secondary');
+    }
+
+    if (password) {
+        password.addEventListener('input', function() {
+            updateMatch();
+        });
+    }
+
+    if (confirmPassword) {
+        confirmPassword.addEventListener('input', updateMatch);
+        updateMatch();
+    }
 });
 </script>
 

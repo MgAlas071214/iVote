@@ -171,10 +171,10 @@ try {
 </div>
 
     <!-- Platform and Description Section -->
-    <?php if ($candidate['platform'] || $candidate['description']): ?>
+    <?php if (!empty($candidate['platform']) || !empty($candidate['description'])): ?>
     <div class="row g-4 mt-2">
-        <?php if ($candidate['platform']): ?>
-        <div class="col-lg-<?php echo $candidate['description'] ? '6' : '12'; ?>">
+        <?php if (!empty($candidate['platform'])): ?>
+        <div class="col-lg-<?php echo !empty($candidate['description']) ? '6' : '12'; ?>">
             <div class="content-card platform-card">
                 <div class="content-card-header">
                     <i class="fas fa-bullhorn text-primary me-2"></i>
@@ -189,7 +189,7 @@ try {
         </div>
         <?php endif; ?>
         
-        <?php if ($candidate['description']): ?>
+        <?php if (!empty($candidate['description'])): ?>
         <div class="col-lg-<?php echo $candidate['platform'] ? '6' : '12'; ?>">
             <div class="content-card description-card">
                 <div class="content-card-header">

@@ -103,8 +103,26 @@ class SecureSession {
         if (!isset($_SESSION['last_regeneration'])) {
             $_SESSION['last_regeneration'] = time();
         } elseif (time() - $_SESSION['last_regeneration'] > 300) { // 5 minutes
+            // Sync DB record when regenerating here (for scripts including security directly)
+            $old_session_id = session_id();
             session_regenerate_id(true);
             $_SESSION['last_regeneration'] = time();
+
+            if (isset($_SESSION['user_id'])) {
+                // Update integrity hash
+                $_SESSION['session_hash'] = hash('sha256', $_SESSION['user_id'] . ($_SERVER['HTTP_USER_AGENT'] ?? 'unknown') . session_id());
+                // Update DB session id
+                try {
+                    require_once __DIR__ . '/../config/database.php';
+                    $pdo = getDBConnection();
+                    if ($pdo) {
+                        $stmt = $pdo->prepare("UPDATE user_sessions SET id = ? WHERE id = ? AND user_id = ?");
+                        $stmt->execute([session_id(), $old_session_id, $_SESSION['user_id']]);
+                    }
+                } catch (Throwable $e) {
+                    error_log('SecureSession ID sync failed: ' . $e->getMessage());
+                }
+            }
         }
     }
     

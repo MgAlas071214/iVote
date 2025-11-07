@@ -1,6 +1,7 @@
 <?php
 require_once '../config/database.php';
 require_once '../includes/session.php';
+require_once '../includes/file_upload.php';
 
 // Require admin access BEFORE setting any headers
 requireAdmin();
@@ -64,67 +65,43 @@ try {
     // Check for duplicate candidate in same position (excluding current candidate)
     $duplicate_stmt = $pdo->prepare("
         SELECT COUNT(*) FROM candidates 
-        WHERE name = ? AND position_id = ? AND id != ?
+        WHERE election_id = ? AND name = ? AND position_id = ? AND COALESCE(college, '') = COALESCE(?, '') AND COALESCE(year_section, '') = COALESCE(?, '') AND id != ?
     ");
-    $duplicate_stmt->execute([$name, $position_id, $candidate_id]);
+    $duplicate_stmt->execute([$election_id, $name, $position_id, $college, $year_section, $candidate_id]);
     
     if ($duplicate_stmt->fetchColumn() > 0) {
-        echo json_encode(['success' => false, 'message' => 'A candidate with this name already exists for this position']);
+        echo json_encode(['success' => false, 'message' => 'A candidate with this name already exists for this position and section']);
         exit;
     }
     
     $photo_filename = $existing_candidate['photo']; // Keep existing photo by default
     
-    // Handle photo upload if provided
-    if (isset($_FILES['photo']) && $_FILES['photo']['error'] === UPLOAD_ERR_OK) {
-        // Ensure session is still valid before processing upload
-        if (!isLoggedIn() || !isAdmin()) {
-            if (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == 'xmlhttprequest') {
-                echo json_encode(['success' => false, 'message' => 'Session expired. Please login again.']);
-            } else {
-                header('Location: ../login.php');
+    // Handle photo upload if provided (with robust error handling)
+    if (isset($_FILES['photo'])) {
+        // If a file was selected or an upload error occurred, process via SecureFileUpload
+        if ($_FILES['photo']['error'] !== UPLOAD_ERR_NO_FILE) {
+            // Ensure session is still valid before processing upload
+            if (!isLoggedIn() || !isAdmin()) {
+                if (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == 'xmlhttprequest') {
+                    echo json_encode(['success' => false, 'message' => 'Session expired. Please login again.']);
+                } else {
+                    header('Location: ../login.php');
+                }
+                exit;
             }
-            exit;
-        }
-        $upload_dir = '../uploads/candidates/';
-        
-        // Create directory if it doesn't exist
-        if (!is_dir($upload_dir)) {
-            mkdir($upload_dir, 0755, true);
-        }
-        
-        $file_info = pathinfo($_FILES['photo']['name']);
-        $extension = strtolower($file_info['extension']);
-        
-        // Validate file type
-        $allowed_types = ['jpg', 'jpeg', 'png', 'gif'];
-        if (!in_array($extension, $allowed_types)) {
-            echo json_encode(['success' => false, 'message' => 'Invalid file type. Only JPG, PNG, and GIF are allowed']);
-            exit;
-        }
-        
-        // Validate file size (max 5MB)
-        if ($_FILES['photo']['size'] > 5 * 1024 * 1024) {
-            echo json_encode(['success' => false, 'message' => 'File size too large. Maximum 5MB allowed']);
-            exit;
-        }
-        
-        // Generate unique filename
-        $photo_filename = 'candidate_' . $candidate_id . '_' . time() . '.' . $extension;
-        $upload_path = $upload_dir . $photo_filename;
-        
-        // Move uploaded file
-        if (!move_uploaded_file($_FILES['photo']['tmp_name'], $upload_path)) {
-            echo json_encode(['success' => false, 'message' => 'Failed to upload photo']);
-            exit;
-        }
-        
-        // Delete old photo if it exists and is different
-        if ($existing_candidate['photo'] && $existing_candidate['photo'] !== $photo_filename) {
-            $old_photo_path = $upload_dir . $existing_candidate['photo'];
-            if (file_exists($old_photo_path)) {
-                unlink($old_photo_path);
+
+            $uploadResult = SecureFileUpload::uploadImage($_FILES['photo'], 'candidates');
+            if (!$uploadResult['success']) {
+                echo json_encode(['success' => false, 'message' => $uploadResult['error'] ?? 'Failed to upload photo']);
+                exit;
             }
+
+            // Delete old photo if it exists
+            if (!empty($existing_candidate['photo'])) {
+                SecureFileUpload::deleteFile($existing_candidate['photo'], 'candidates');
+            }
+
+            $photo_filename = $uploadResult['filename'];
         }
     }
     
