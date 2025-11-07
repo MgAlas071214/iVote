@@ -1,0 +1,7 @@
+{
+    "name": "ovs/pdf-export",
+    "description": "PDF Export for OVS",
+    "require": {
+        "tecnickcom/tcpdf": "^6.10"
+    }
+}

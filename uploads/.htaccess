@@ -1,0 +1,19 @@
+# Protect uploads directory (Apache 2.4 compatible)
+<IfModule mod_autoindex.c>
+    Options -Indexes
+</IfModule>
+
+# Deny script files
+<FilesMatch "\.(php|phps|pht|phtml|pl|py|jsp|asp|sh|cgi)$">
+    Require all denied
+</FilesMatch>
+
+# Deny HTML files
+<FilesMatch "\.(html|htm)$">
+    Require all denied
+</FilesMatch>
+
+# Allow images and other static assets by default
+<IfModule mod_authz_core.c>
+    Require all granted
+</IfModule>

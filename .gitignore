@@ -1,0 +1,13 @@
+﻿# Git ignore rules for iVote (PHP/Composer app)
+vendor/
+uploads/**
+!uploads/.htaccess
+!uploads/avatars/.htaccess
+logs/**
+*.log
+*.tmp
+.env
+.DS_Store
+Thumbs.db
+cookie.txt
+cookies.txt

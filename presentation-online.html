@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OVS - Online Voting System | Capstone Project Presentation</title>
+    
+    <!-- Meta Tags -->
+    <meta name="description" content="Modern Online Voting System - A secure, feature-rich voting platform built with PHP, MySQL, and Bootstrap">
+    <meta name="keywords" content="online voting, election system, capstone project, web development, PHP, MySQL">
+    <meta name="author" content="OVS Development Team">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS (Animate On Scroll) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- GLightbox -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
+    
+    <!-- Locomotive Scroll -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.css">
+    
+    <!-- Hover.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/hover.css/2.3.1/css/hover-min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="presentation-styles.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader">
+            <div class="loader-inner">
+                <div class="loader-line-wrap">
+                    <div class="loader-line"></div>
+                </div>
+                <div class="loader-line-wrap">
+                    <div class="loader-line"></div>
+                </div>
+                <div class="loader-line-wrap">
+                    <div class="loader-line"></div>
+                </div>
+                <div class="loader-line-wrap">
+                    <div class="loader-line"></div>
+                </div>
+                <div class="loader-line-wrap">
+                    <div class="loader-line"></div>
+                </div>
+            </div>
+        </div>
+        <div class="loading-text">Loading OVS Presentation...</div>
+    </div>
+
+    <!-- Smooth Scroll Container -->
+    <div data-scroll-container>
+        
+        <!-- Navigation -->
+        <nav class="navbar" id="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-vote-yea" style="font-size: 40px; color: var(--primary-color);"></i>
+                    <span class="logo-text">OVS</span>
+                </div>
+                <ul class="nav-menu" id="nav-menu">
+                    <li class="nav-item">
+                        <a href="#hero" class="nav-link" data-scroll-to="#hero">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#about" class="nav-link" data-scroll-to="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#features" class="nav-link" data-scroll-to="#features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#tech-stack" class="nav-link" data-scroll-to="#tech-stack">Tech Stack</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#gallery" class="nav-link" data-scroll-to="#gallery">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#team" class="nav-link" data-scroll-to="#team">Team</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#project-structure" class="nav-link" data-scroll-to="#project-structure">Structure</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#data-flow" class="nav-link" data-scroll-to="#data-flow">Data Flow</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#contact" class="nav-link" data-scroll-to="#contact">Contact</a>
+                    </li>
+                </ul>
+                <div class="hamburger" id="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section" data-scroll-section>
+            <div class="hero-background">
+                <div class="hero-particles" data-scroll data-scroll-speed="-2"></div>
+                <div class="hero-gradient"></div>
+            </div>
+            <div class="hero-content" data-scroll data-scroll-speed="2">
+                <div class="hero-text" data-aos="fade-up" data-aos-duration="1000">
+                    <h1 class="hero-title">
+                        <span class="title-line">Online Voting</span>
+                        <span class="title-line gradient-text">System Enhanced</span>
+                    </h1>
+                    <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="200">
+                        A comprehensive capstone project showcasing modern web development excellence. 
+                        Built with enterprise-grade security, real-time analytics, and responsive design 
+                        to revolutionize digital democracy and electoral processes.
+                    </p>
+                    <div class="hero-stats" data-aos="fade-up" data-aos-delay="400">
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="15">0</span>
+                            <span class="stat-label">Security Layers</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="99">0</span>
+                            <span class="stat-label">Uptime Reliability</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="1000">0</span>
+                            <span class="stat-label">Concurrent Users</span>
+                        </div>
+                    </div>
+                    <div class="hero-buttons" data-aos="fade-up" data-aos-delay="600">
+                        <a href="#features" class="btn btn-primary hvr-pulse-grow">
+                            <i class="fas fa-rocket"></i>
+                            Explore Features
+                        </a>
+                        <a href="#gallery" class="btn btn-secondary hvr-pulse-grow">
+                            <i class="fas fa-images"></i>
+                            View Gallery
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-visual" data-aos="fade-left" data-aos-delay="800" data-scroll data-scroll-speed="1">
+                    <div class="hero-device">
+                        <div class="device-frame">
+                            <div class="device-screen">
+                                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjUwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiM2NjdlZWEiLz4KICAgIDx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjQiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj5PVlMgRGFzaGJvYXJkPC90ZXh0Pgo8L3N2Zz4=" alt="OVS Dashboard" class="screen-content">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-indicator" data-aos="fade-up" data-aos-delay="1000">
+                <div class="scroll-mouse">
+                    <div class="scroll-wheel"></div>
+                </div>
+                <p>Scroll to explore</p>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section" data-scroll-section>
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <span class="section-tag">About Project</span>
+                    <h2 class="section-title">Revolutionizing Digital Democracy</h2>
+                    <p class="section-subtitle">
+                        OVS (Online Voting System Enhanced) is a comprehensive capstone project that demonstrates 
+                        advanced web development skills and addresses real-world challenges in digital democracy. 
+                        This platform combines cutting-edge technology with user-centric design to create a secure, 
+                        scalable, and accessible voting solution for modern electoral processes.
+                    </p>
+                </div>
+                
+                <div class="about-content">
+                    <div class="about-text" data-aos="fade-right">
+                        <div class="about-item">
+                            <div class="about-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="about-info">
+                                <h3>Enterprise-Grade Security</h3>
+                                <p>Implementing multiple layers of security including CSRF protection, SQL injection prevention, 
+                                   XSS filtering, secure session management, rate limiting, and comprehensive audit logging. 
+                                   Every vote is encrypted and protected with industry-standard security protocols.</p>
+                                <div class="security-badges">
+                                    <span class="badge">CSRF Protected</span>
+                                    <span class="badge">SQL Injection Safe</span>
+                                    <span class="badge">XSS Filtered</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="about-item">
+                            <div class="about-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="about-info">
+                                <h3>Comprehensive User Management</h3>
+                                <p>Advanced role-based access control system supporting multiple user types: Super Administrators, 
+                                   Election Administrators, Staff Members, and Voters. Each role has carefully defined permissions 
+                                   and capabilities, ensuring proper segregation of duties and system integrity.</p>
+                                <div class="user-roles">
+                                    <span class="role-badge admin">Admin</span>
+                                    <span class="role-badge staff">Staff</span>
+                                    <span class="role-badge voter">Voter</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="about-item">
+                            <div class="about-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="about-info">
+                                <h3>Real-Time Analytics & Reporting</h3>
+                                <p>Live election monitoring with instant vote counting, comprehensive statistical analysis, 
+                                   voter turnout tracking, and detailed reporting capabilities. Export results in multiple 
+                                   formats including PDF, Excel, and CSV for further analysis and record-keeping.</p>
+                                <div class="analytics-features">
+                                    <span class="feature-tag">Live Counting</span>
+                                    <span class="feature-tag">Statistical Analysis</span>
+                                    <span class="feature-tag">Export Options</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="about-item">
+                            <div class="about-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <div class="about-info">
+                                <h3>Cross-Platform Accessibility</h3>
+                                <p>Fully responsive design optimized for all devices and screen sizes. Progressive Web App (PWA) 
+                                   capabilities ensure offline functionality and native app-like experience. Accessibility 
+                                   features comply with WCAG 2.1 guidelines for inclusive user experience.</p>
+                                <div class="platform-support">
+                                    <span class="platform-badge">Desktop</span>
+                                    <span class="platform-badge">Tablet</span>
+                                    <span class="platform-badge">Mobile</span>
+                                    <span class="platform-badge">PWA</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="about-visual" data-aos="fade-left">
+                        <div class="visual-container">
+                            <div class="floating-card card-1" data-tilt>
+                                <i class="fas fa-vote-yea"></i>
+                                <h4>Secure Voting</h4>
+                            </div>
+                            <div class="floating-card card-2" data-tilt>
+                                <i class="fas fa-mobile-alt"></i>
+                                <h4>Mobile Ready</h4>
+                            </div>
+                            <div class="floating-card card-3" data-tilt>
+                                <i class="fas fa-clock"></i>
+                                <h4>Real-Time</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features-section" data-scroll-section>
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <span class="section-tag">Core Features</span>
+                    <h2 class="section-title">Comprehensive Voting Solution</h2>
+                    <p class="section-subtitle">
+                        Discover the powerful features that make OVS the ideal choice for secure online elections. 
+                        Each feature is designed with security, usability, and scalability in mind to ensure 
+                        reliable and transparent electoral processes.
+                    </p>
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-card hvr-float" data-aos="fade-up" data-aos-delay="100">
+                        <div class="feature-icon">
+                            <i class="fas fa-poll"></i>
+                        </div>
+                        <h3>Multi-Election Management</h3>
+                        <p>Create and manage multiple concurrent elections with sophisticated position-based voting systems. 
+                           Support for various election types including single-choice, multiple-choice, and ranked voting.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> Unlimited concurrent elections</li>
+                            <li><i class="fas fa-check"></i> Position-based candidate management</li>
+                            <li><i class="fas fa-check"></i> Detailed candidate profiles with photos</li>
+                            <li><i class="fas fa-check"></i> Election scheduling and automation</li>
+                        </ul>
+                        <div class="feature-tech">
+                            <span class="tech-badge">MySQL</span>
+                            <span class="tech-badge">PHP Sessions</span>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card hvr-float" data-aos="fade-up" data-aos-delay="200">
+                        <div class="feature-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <h3>Advanced Security Framework</h3>
+                        <p>Enterprise-grade security implementation with multiple protection layers including CSRF tokens, 
+                           SQL injection prevention, XSS filtering, and comprehensive audit trails for complete transparency.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> CSRF protection on all forms</li>
+                            <li><i class="fas fa-check"></i> Prepared statements (SQL injection safe)</li>
+                            <li><i class="fas fa-check"></i> Input sanitization and validation</li>
+                            <li><i class="fas fa-check"></i> Secure session management</li>
+                            <li><i class="fas fa-check"></i> Rate limiting and brute force protection</li>
+                        </ul>
+                        <div class="feature-tech">
+                            <span class="tech-badge">PHP Security</span>
+                            <span class="tech-badge">Encryption</span>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card hvr-float" data-aos="fade-up" data-aos-delay="300">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h3>Real-Time Analytics Dashboard</h3>
+                        <p>Comprehensive real-time monitoring with live vote counting, statistical analysis, voter turnout tracking, 
+                           and interactive charts. Export capabilities in multiple formats for detailed reporting.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> Live vote counting and updates</li>
+                            <li><i class="fas fa-check"></i> Interactive charts and graphs</li>
+                            <li><i class="fas fa-check"></i> Voter turnout analytics</li>
+                            <li><i class="fas fa-check"></i> PDF, Excel, CSV export options</li>
+                            <li><i class="fas fa-check"></i> Historical data comparison</li>
+                        </ul>
+                        <div class="feature-tech">
+                            <span class="tech-badge">Chart.js</span>
+                            <span class="tech-badge">AJAX</span>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card hvr-float" data-aos="fade-up" data-aos-delay="400">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Responsive & Accessible Design</h3>
+                        <p>Fully responsive interface optimized for all devices with Progressive Web App capabilities. 
+                           WCAG 2.1 compliant accessibility features ensure inclusive access for all users.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> Mobile-first responsive design</li>
+                            <li><i class="fas fa-check"></i> Touch-friendly interface</li>
+                            <li><i class="fas fa-check"></i> Cross-browser compatibility</li>
+                            <li><i class="fas fa-check"></i> PWA offline capabilities</li>
+                            <li><i class="fas fa-check"></i> Screen reader support</li>
+                        </ul>
+                        <div class="feature-tech">
+                            <span class="tech-badge">Bootstrap 5</span>
+                            <span class="tech-badge">CSS Grid</span>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card hvr-float" data-aos="fade-up" data-aos-delay="500">
+                        <div class="feature-icon">
+                            <i class="fas fa-users-cog"></i>
+                        </div>
+                        <h3>Advanced User Management</h3>
+                        <p>Sophisticated role-based access control with granular permissions. Support for bulk operations, 
+                           user import/export, and comprehensive user activity tracking and audit logs.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> Role-based access control (RBAC)</li>
+                            <li><i class="fas fa-check"></i> Bulk user operations</li>
+                            <li><i class="fas fa-check"></i> CSV import/export functionality</li>
+                            <li><i class="fas fa-check"></i> User activity tracking</li>
+                            <li><i class="fas fa-check"></i> Profile management system</li>
+                        </ul>
+                        <div class="feature-tech">
+                            <span class="tech-badge">PHP OOP</span>
+                            <span class="tech-badge">Session Management</span>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card hvr-float" data-aos="fade-up" data-aos-delay="600">
+                        <div class="feature-icon">
+                            <i class="fas fa-key"></i>
+                        </div>
+                        <h3>Secure Authentication System</h3>
+                        <p>Multi-layered authentication with unique election passkeys, password strength requirements, 
+                           account lockout protection, and optional two-factor authentication for enhanced security.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> Unique election passkeys</li>
+                            <li><i class="fas fa-check"></i> Password strength validation</li>
+                            <li><i class="fas fa-check"></i> Account lockout protection</li>
+                            <li><i class="fas fa-check"></i> Remember me functionality</li>
+                            <li><i class="fas fa-check"></i> Secure password recovery</li>
+                        </ul>
+                        <div class="feature-tech">
+                            <span class="tech-badge">bcrypt</span>
+                            <span class="tech-badge">JWT Tokens</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tech Stack Section -->
+        <section id="tech-stack" class="tech-section" data-scroll-section>
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <span class="section-tag">Technology Stack</span>
+                    <h2 class="section-title">Enterprise-Grade Technology Foundation</h2>
+                    <p class="section-subtitle">
+                        Carefully selected modern technologies ensuring scalability, security, and optimal performance for mission-critical voting operations
+                    </p>
+                </div>
+                
+                <div class="tech-categories">
+                    <div class="tech-category" data-aos="fade-up" data-aos-delay="100">
+                        <h3><i class="fas fa-server"></i> Backend Infrastructure</h3>
+                        <p class="category-description">Robust server-side architecture with enterprise security</p>
+                        <div class="tech-items">
+                            <div class="tech-item hvr-grow">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="PHP">
+                                <div class="tech-details">
+                                    <span class="tech-name">PHP 8.1+</span>
+                                    <span class="tech-purpose">Server-side logic & security</span>
+                                    <div class="tech-features">
+                                        <span class="tech-tag">OOP Architecture</span>
+                                        <span class="tech-tag">PDO Security</span>
+                                        <span class="tech-tag">Session Management</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tech-item hvr-grow">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL">
+                                <div class="tech-details">
+                                    <span class="tech-name">MySQL 8.0+</span>
+                                    <span class="tech-purpose">Relational database management</span>
+                                    <div class="tech-features">
+                                        <span class="tech-tag">ACID Compliance</span>
+                                        <span class="tech-tag">Data Integrity</span>
+                                        <span class="tech-tag">Performance Optimization</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tech-item hvr-grow">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apache/apache-original.svg" alt="Apache">
+                                <div class="tech-details">
+                                    <span class="tech-name">Apache HTTP Server</span>
+                                    <span class="tech-purpose">Web server & security layer</span>
+                                    <div class="tech-features">
+                                        <span class="tech-tag">SSL/TLS</span>
+                                        <span class="tech-tag">URL Rewriting</span>
+                                        <span class="tech-tag">Security Headers</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tech-category" data-aos="fade-up" data-aos-delay="200">
+                        <h3><i class="fas fa-paint-brush"></i> Frontend Experience</h3>
+                        <p class="category-description">Modern, responsive, and accessible user interface</p>
+                        <div class="tech-items">
+                            <div class="tech-item hvr-grow">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5">
+                                <div class="tech-details">
+                                    <span class="tech-name">HTML5</span>
+                                    <span class="tech-purpose">Semantic markup & structure</span>
+                                    <div class="tech-features">
+                                        <span class="tech-tag">Accessibility</span>
+                                        <span class="tech-tag">SEO Optimized</span>
+                                        <span class="tech-tag">Progressive Enhancement</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tech-item hvr-grow">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3">
+                                <div class="tech-details">
+                                    <span class="tech-name">CSS3 & Grid</span>
+                                    <span class="tech-purpose">Advanced styling & layouts</span>
+                                    <div class="tech-features">
+                                        <span class="tech-tag">Flexbox</span>
+                                        <span class="tech-tag">CSS Grid</span>
+                                        <span class="tech-tag">Custom Properties</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tech-item hvr-grow">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript">
+                                <div class="tech-details">
+                                    <span class="tech-name">JavaScript ES2022</span>
+                                    <span class="tech-purpose">Interactive functionality</span>
+                                    <div class="tech-features">
+                                        <span class="tech-tag">Async/Await</span>
+                                        <span class="tech-tag">Fetch API</span>
+                                        <span class="tech-tag">DOM Manipulation</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tech-item hvr-grow">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" alt="Bootstrap">
+                                <div class="tech-details">
+                                    <span class="tech-name">Bootstrap 5.3</span>
+                                    <span class="tech-purpose">Responsive framework</span>
+                                    <div class="tech-features">
+                                        <span class="tech-tag">Mobile-First</span>
+                                        <span class="tech-tag">Component Library</span>
+                                        <span class="tech-tag">Utility Classes</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tech-category" data-aos="fade-up" data-aos-delay="300">
+                        <h3><i class="fas fa-tools"></i> Development & Security Tools</h3>
+                        <p class="category-description">Essential libraries and security implementations</p>
+                        <div class="tech-items">
+                            <div class="tech-item hvr-grow">
+                                <i class="fab fa-font-awesome"></i>
+                                <div class="tech-details">
+                                    <span class="tech-name">Font Awesome 6</span>
+                                    <span class="tech-purpose">Icon library & UI elements</span>
+                                    <div class="tech-features">
+                                        <span class="tech-tag">Vector Icons</span>
+                                        <span class="tech-tag">Accessibility</span>
+                                        <span class="tech-tag">Performance</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tech-item hvr-grow">
+                                <i class="fas fa-chart-line"></i>
+                                <div class="tech-details">
+                                    <span class="tech-name">Chart.js 4.0</span>
+                                    <span class="tech-purpose">Data visualization & analytics</span>
+                                    <div class="tech-features">
+                                        <span class="tech-tag">Real-time Charts</span>
+                                        <span class="tech-tag">Interactive Graphs</span>
+                                        <span class="tech-tag">Export Options</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tech-item hvr-grow">
+                                <i class="fas fa-shield-alt"></i>
+                                <div class="tech-details">
+                                    <span class="tech-name">Security Suite</span>
+                                    <span class="tech-purpose">Multi-layer protection</span>
+                                    <div class="tech-features">
+                                        <span class="tech-tag">CSRF Protection</span>
+                                        <span class="tech-tag">XSS Prevention</span>
+                                        <span class="tech-tag">SQL Injection Guard</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tech-item hvr-grow">
+                                <i class="fas fa-key"></i>
+                                <div class="tech-details">
+                                    <span class="tech-name">Passkey API</span>
+                                    <span class="tech-purpose">Passwordless authentication</span>
+                                    <div class="tech-features">
+                                        <span class="tech-tag">WebAuthn</span>
+                                        <span class="tech-tag">Biometric Auth</span>
+                                        <span class="tech-tag">FIDO2 Standard</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="architecture-diagram" data-aos="fade-up" data-aos-delay="400">
+                    <h3>System Architecture</h3>
+                    <div class="diagram-container">
+                        <div class="arch-layer">
+                            <div class="arch-item">
+                                <i class="fas fa-desktop"></i>
+                                <span>Frontend Layer</span>
+                            </div>
+                        </div>
+                        <div class="arch-arrow">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        <div class="arch-layer">
+                            <div class="arch-item">
+                                <i class="fas fa-server"></i>
+                                <span>Application Layer</span>
+                            </div>
+                        </div>
+                        <div class="arch-arrow">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        <div class="arch-layer">
+                            <div class="arch-item">
+                                <i class="fas fa-database"></i>
+                                <span>Database Layer</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="gallery-section" data-scroll-section>
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <span class="section-tag">Project Gallery</span>
+                    <h2 class="section-title">Interactive System Showcase</h2>
+                    <p class="section-subtitle">
+                        Comprehensive visual tour of the OVS platform featuring user interfaces, admin controls, security features, and responsive design across all devices
+                    </p>
+                </div>
+                
+                <div class="gallery-filter" data-aos="fade-up" data-aos-delay="200">
+                    <button class="filter-btn active" data-filter="all">
+                        <i class="fas fa-th"></i> All Features
+                    </button>
+                    <button class="filter-btn" data-filter="dashboard">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
+                    </button>
+                    <button class="filter-btn" data-filter="voting">
+                        <i class="fas fa-vote-yea"></i> Voting Process
+                    </button>
+                    <button class="filter-btn" data-filter="admin">
+                        <i class="fas fa-cogs"></i> Admin Panel
+                    </button>
+                    <button class="filter-btn" data-filter="security">
+                        <i class="fas fa-shield-alt"></i> Security
+                    </button>
+                    <button class="filter-btn" data-filter="mobile">
+                        <i class="fas fa-mobile-alt"></i> Mobile View
+                    </button>
+                </div>
+                
+                <div class="gallery-grid">
+                    <!-- Dashboard Screenshots -->
+                    <div class="gallery-item dashboard" data-aos="zoom-in" data-aos-delay="100">
+                        <div class="gallery-image">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiM2NjdlZWEiLz4KICAgIDx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj5Vc2VyIERhc2hib2FyZCBPdmVydmlldzwvdGV4dD4KPC9zdmc+" alt="User Dashboard">
+                            <div class="gallery-overlay">
+                                <a href="https://via.placeholder.com/1200x800/667eea/ffffff?text=User+Dashboard+Full+View" 
+                                   class="gallery-link glightbox" data-gallery="dashboard">
+                                    <i class="fas fa-search-plus"></i>
+                                </a>
+                                <div class="gallery-info">
+                                    <h4>User Dashboard Overview</h4>
+                                    <p>Personalized dashboard with election status, voting history, and quick access to active elections</p>
+                                    <div class="gallery-tags">
+                                        <span class="gallery-tag">User Interface</span>
+                                        <span class="gallery-tag">Bootstrap 5</span>
+                                        <span class="gallery-tag">Responsive</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item dashboard" data-aos="zoom-in" data-aos-delay="150">
+                        <div class="gallery-image">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiM0ZmFjZmUiLz4KICAgIDx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj5FbGVjdGlvbiBTdGF0aXN0aWNzPC90ZXh0Pgo8L3N2Zz4=" alt="Election Statistics">
+                            <div class="gallery-overlay">
+                                <a href="https://via.placeholder.com/1200x800/4facfe/ffffff?text=Election+Statistics+Full" 
+                                   class="gallery-link glightbox" data-gallery="dashboard">
+                                    <i class="fas fa-search-plus"></i>
+                                </a>
+                                <div class="gallery-info">
+                                    <h4>Real-time Analytics Dashboard</h4>
+                                    <p>Interactive charts and graphs showing voter turnout, election progress, and statistical insights</p>
+                                    <div class="gallery-tags">
+                                        <span class="gallery-tag">Chart.js</span>
+                                        <span class="gallery-tag">Real-time Data</span>
+                                        <span class="gallery-tag">Analytics</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Voting Process Screenshots -->
+                    <div class="gallery-item voting" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="gallery-image">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiM3NjRiYTIiLz4KICAgIDx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj5TZWN1cmUgVm90aW5nIEludGVyZmFjZTwvdGV4dD4KPC9zdmc+" alt="Voting Interface">
+                            <div class="gallery-overlay">
+                                <a href="https://via.placeholder.com/1200x800/764ba2/ffffff?text=Secure+Voting+Interface+Full" 
+                                   class="gallery-link glightbox" data-gallery="voting">
+                                    <i class="fas fa-search-plus"></i>
+                                </a>
+                                <div class="gallery-info">
+                                    <h4>Secure Voting Interface</h4>
+                                    <p>Intuitive ballot interface with candidate information, position details, and secure vote casting</p>
+                                    <div class="gallery-tags">
+                                        <span class="gallery-tag">Secure Forms</span>
+                                        <span class="gallery-tag">CSRF Protection</span>
+                                        <span class="gallery-tag">User Experience</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item voting" data-aos="zoom-in" data-aos-delay="250">
+                        <div class="gallery-image">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiNmZjZiNmIiLz4KICAgIDx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj5DYW5kaWRhdGUgU2VsZWN0aW9uPC90ZXh0Pgo8L3N2Zz4=" alt="Candidate Selection">
+                            <div class="gallery-overlay">
+                                <a href="https://via.placeholder.com/1200x800/ff6b6b/ffffff?text=Candidate+Selection+Full" 
+                                   class="gallery-link glightbox" data-gallery="voting">
+                                    <i class="fas fa-search-plus"></i>
+                                </a>
+                                <div class="gallery-info">
+                                    <h4>Candidate Selection Process</h4>
+                                    <p>Detailed candidate profiles with photos, qualifications, and platform information for informed voting</p>
+                                    <div class="gallery-tags">
+                                        <span class="gallery-tag">Candidate Profiles</span>
+                                        <span class="gallery-tag">Image Upload</span>
+                                        <span class="gallery-tag">Information Display</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item voting" data-aos="zoom-in" data-aos-delay="300">
+                        <div class="gallery-image">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiM1MWNmNjYiLz4KICAgIDx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj5Wb3RlIENvbmZpcm1hdGlvbjwvdGV4dD4KPC9zdmc+" alt="Vote Confirmation">
+                            <div class="gallery-overlay">
+                                <a href="https://via.placeholder.com/1200x800/51cf66/ffffff?text=Vote+Confirmation+Full" 
+                                   class="gallery-link glightbox" data-gallery="voting">
+                                    <i class="fas fa-search-plus"></i>
+                                </a>
+                                <div class="gallery-info">
+                                    <h4>Vote Confirmation System</h4>
+                                    <p>Multi-step confirmation process ensuring vote accuracy with review and final submission stages</p>
+                                    <div class="gallery-tags">
+                                        <span class="gallery-tag">Vote Verification</span>
+                                        <span class="gallery-tag">Multi-step Process</span>
+                                        <span class="gallery-tag">Security</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Admin Panel Screenshots -->
+                    <div class="gallery-item admin" data-aos="zoom-in" data-aos-delay="350">
+                        <div class="gallery-image">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiM0ZmFjZmUiLz4KICAgIDx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj5BZG1pbiBEYXNoYm9hcmQ8L3RleHQ+Cjwvc3ZnPg==" alt="Admin Dashboard">
+                            <div class="gallery-overlay">
+                                <a href="https://via.placeholder.com/1200x800/4facfe/ffffff?text=Admin+Dashboard+Full" 
+                                   class="gallery-link glightbox" data-gallery="admin">
+                                    <i class="fas fa-search-plus"></i>
+                                </a>
+                                <div class="gallery-info">
+                                    <h4>Administrative Dashboard</h4>
+                                    <p>Comprehensive control panel for election management, user administration, and system monitoring</p>
+                                    <div class="gallery-tags">
+                                        <span class="gallery-tag">Admin Controls</span>
+                                        <span class="gallery-tag">System Management</span>
+                                        <span class="gallery-tag">Role-based Access</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item admin" data-aos="zoom-in" data-aos-delay="400">
+                        <div class="gallery-image">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiM4NDVlYzIiLz4KICAgIDx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj5FbGVjdGlvbiBNYW5hZ2VtZW50PC90ZXh0Pgo8L3N2Zz4=" alt="Election Management">
+                            <div class="gallery-overlay">
+                                <a href="https://via.placeholder.com/1200x800/845ec2/ffffff?text=Election+Management+Full" 
+                                   class="gallery-link glightbox" data-gallery="admin">
+                                    <i class="fas fa-search-plus"></i>
+                                </a>
+                                <div class="gallery-info">
+                                    <h4>Election Management System</h4>
+                                    <p>Create, configure, and manage elections with position setup, candidate management, and scheduling</p>
+                                    <div class="gallery-tags">
+                                        <span class="gallery-tag">Election Setup</span>
+                                        <span class="gallery-tag">CRUD Operations</span>
+                                        <span class="gallery-tag">Data Management</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item admin" data-aos="zoom-in" data-aos-delay="450">
+                        <div class="gallery-image">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiNmZmE3MjYiLz4KICAgIDx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj5Vc2VyIE1hbmFnZW1lbnQ8L3RleHQ+Cjwvc3ZnPg==" alt="User Management">
+                            <div class="gallery-overlay">
+                                <a href="https://via.placeholder.com/1200x800/ffa726/ffffff?text=User+Management+Full" 
+                                   class="gallery-link glightbox" data-gallery="admin">
+                                    <i class="fas fa-search-plus"></i>
+                                </a>
+                                <div class="gallery-info">
+                                    <h4>User Management Interface</h4>
+                                    <p>Advanced user administration with role assignment, profile management, and access control</p>
+                                    <div class="gallery-tags">
+                                        <span class="gallery-tag">User Administration</span>
+                                        <span class="gallery-tag">Role Management</span>
+                                        <span class="gallery-tag">Access Control</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Security Features -->
+                    <div class="gallery-item security" data-aos="zoom-in" data-aos-delay="500">
+                        <div class="gallery-image">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiNlNzRjM2MiLz4KICAgIDx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTciIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj5QYXNza2V5IEF1dGhlbnRpY2F0aW9uPC90ZXh0Pgo8L3N2Zz4=" alt="Passkey Authentication">
+                            <div class="gallery-overlay">
+                                <a href="https://via.placeholder.com/1200x800/e74c3c/ffffff?text=Passkey+Authentication+Full" 
+                                   class="gallery-link glightbox" data-gallery="security">
+                                    <i class="fas fa-search-plus"></i>
+                                </a>
+                                <div class="gallery-info">
+                                    <h4>Passkey Authentication System</h4>
+                                    <p>Modern passwordless authentication using WebAuthn API with biometric and hardware key support</p>
+                                    <div class="gallery-tags">
+                                        <span class="gallery-tag">WebAuthn</span>
+                                        <span class="gallery-tag">Biometric Auth</span>
+                                        <span class="gallery-tag">FIDO2</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item security" data-aos="zoom-in" data-aos-delay="550">
+                        <div class="gallery-image">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiM5YjU5YjYiLz4KICAgIDx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj5TZWN1cml0eSBEYXNoYm9hcmQ8L3RleHQ+Cjwvc3ZnPg==" alt="Security Dashboard">
+                            <div class="gallery-overlay">
+                                <a href="https://via.placeholder.com/1200x800/9b59b6/ffffff?text=Security+Dashboard+Full" 
+                                   class="gallery-link glightbox" data-gallery="security">
+                                    <i class="fas fa-search-plus"></i>
+                                </a>
+                                <div class="gallery-info">
+                                    <h4>Security Monitoring Dashboard</h4>
+                                    <p>Real-time security monitoring with threat detection, audit logs, and system integrity checks</p>
+                                    <div class="gallery-tags">
+                                        <span class="gallery-tag">Security Monitoring</span>
+                                        <span class="gallery-tag">Audit Logs</span>
+                                        <span class="gallery-tag">Threat Detection</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Mobile Responsive Views -->
+                    <div class="gallery-item mobile" data-aos="zoom-in" data-aos-delay="600">
+                        <div class="gallery-image">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiNmZjQxNmMiLz4KICAgIDx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj5Nb2JpbGUgRGFzaGJvYXJkPC90ZXh0Pgo8L3N2Zz4=" alt="Mobile Dashboard">
+                            <div class="gallery-overlay">
+                                <a href="https://via.placeholder.com/1200x800/ff416c/ffffff?text=Mobile+Dashboard+Full" 
+                                   class="gallery-link glightbox" data-gallery="mobile">
+                                    <i class="fas fa-search-plus"></i>
+                                </a>
+                                <div class="gallery-info">
+                                    <h4>Mobile-Optimized Dashboard</h4>
+                                    <p>Fully responsive design optimized for smartphones and tablets with touch-friendly interfaces</p>
+                                    <div class="gallery-tags">
+                                        <span class="gallery-tag">Mobile-First</span>
+                                        <span class="gallery-tag">Touch Interface</span>
+                                        <span class="gallery-tag">PWA Ready</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item mobile" data-aos="zoom-in" data-aos-delay="650">
+                        <div class="gallery-image">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMwMGQyZDMiLz4KICAgIDx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj5Nb2JpbGUgVm90aW5nPC90ZXh0Pgo8L3N2Zz4=" alt="Mobile Voting">
+                            <div class="gallery-overlay">
+                                <a href="https://via.placeholder.com/1200x800/00d2d3/ffffff?text=Mobile+Voting+Full" 
+                                   class="gallery-link glightbox" data-gallery="mobile">
+                                    <i class="fas fa-search-plus"></i>
+                                </a>
+                                <div class="gallery-info">
+                                    <h4>Mobile Voting Experience</h4>
+                                    <p>Seamless voting process on mobile devices with optimized layouts and gesture support</p>
+                                    <div class="gallery-tags">
+                                        <span class="gallery-tag">Mobile Voting</span>
+                                        <span class="gallery-tag">Gesture Support</span>
+                                        <span class="gallery-tag">Accessibility</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item admin" data-aos="zoom-in" data-aos-delay="600">
+                        <div class="gallery-image">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiNmMDkzZmIiLz4KICAgIDx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj5Vc2VyIE1hbmFnZW1lbnQ8L3RleHQ+Cjwvc3ZnPg==" alt="User Management">
+                            <div class="gallery-overlay">
+                                <a href="https://via.placeholder.com/1200x800/f093fb/ffffff?text=User+Management+Full" 
+                                   class="gallery-link glightbox" data-gallery="management">
+                                    <i class="fas fa-search-plus"></i>
+                                </a>
+                                <div class="gallery-info">
+                                    <h4>User Management</h4>
+                                    <p>Advanced user administration tools</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section id="team" class="team-section" data-scroll-section>
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <span class="section-tag">Development Team</span>
+                    <h2 class="section-title">Meet the Developers</h2>
+                    <p class="section-subtitle">
+                        The dedicated team of computer science students who designed, developed, and delivered this comprehensive capstone project
+                    </p>
+                </div>
+                
+                <div class="team-grid">
+                    <div class="team-card" data-aos="fade-up" data-aos-delay="100" data-tilt>
+                        <div class="team-image">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiM2NjdlZWEiLz4KICAgIDx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj5Qcm9qZWN0IExlYWQ8L3RleHQ+Cjwvc3ZnPg==" alt="Project Lead">
+                            <div class="team-overlay">
+                                <div class="team-social">
+                                    <a href="#" class="social-link" title="GitHub Profile"><i class="fab fa-github"></i></a>
+                                    <a href="#" class="social-link" title="LinkedIn Profile"><i class="fab fa-linkedin"></i></a>
+                                    <a href="#" class="social-link" title="Portfolio Website"><i class="fas fa-globe"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="team-info">
+                            <h4>Alex Johnson</h4>
+                            <p class="team-role">Project Lead & Full-Stack Developer</p>
+                            <p class="team-description">
+                                Computer Science senior with expertise in web development and cybersecurity. 
+                                Led the project architecture design and implemented the core security framework.
+                            </p>
+                            <div class="team-contributions">
+                                <h5><i class="fas fa-code"></i> Key Contributions:</h5>
+                                <ul>
+                                    <li>System architecture and database design</li>
+                                    <li>Security implementation (CSRF, XSS, SQL injection protection)</li>
+                                    <li>Passkey authentication system integration</li>
+                                    <li>Project management and team coordination</li>
+                                </ul>
+                            </div>
+                            <div class="team-skills">
+                                <span class="skill-tag php">PHP 8.1+</span>
+                                <span class="skill-tag mysql">MySQL</span>
+                                <span class="skill-tag js">JavaScript</span>
+                                <span class="skill-tag security">Security</span>
+                                <span class="skill-tag webauthn">WebAuthn</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card" data-aos="fade-up" data-aos-delay="200" data-tilt>
+                        <div class="team-image">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiM3NjRiYTIiLz4KICAgIDx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj5VSSBEZXNpZ25lcjwvdGV4dD4KPC9zdmc+" alt="UI/UX Designer">
+                            <div class="team-overlay">
+                                <div class="team-social">
+                                    <a href="#" class="social-link" title="GitHub Profile"><i class="fab fa-github"></i></a>
+                                    <a href="#" class="social-link" title="LinkedIn Profile"><i class="fab fa-linkedin"></i></a>
+                                    <a href="#" class="social-link" title="Design Portfolio"><i class="fab fa-dribbble"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="team-info">
+                            <h4>Sarah Chen</h4>
+                            <p class="team-role">UI/UX Designer & Frontend Developer</p>
+                            <p class="team-description">
+                                Design-focused developer with a passion for creating accessible and intuitive user interfaces. 
+                                Specialized in responsive design and user experience optimization.
+                            </p>
+                            <div class="team-contributions">
+                                <h5><i class="fas fa-palette"></i> Key Contributions:</h5>
+                                <ul>
+                                    <li>User interface design and prototyping</li>
+                                    <li>Responsive layout implementation with Bootstrap 5</li>
+                                    <li>Accessibility compliance (WCAG 2.1)</li>
+                                    <li>User experience testing and optimization</li>
+                                </ul>
+                            </div>
+                            <div class="team-skills">
+                                <span class="skill-tag html">HTML5</span>
+                                <span class="skill-tag css">CSS3</span>
+                                <span class="skill-tag bootstrap">Bootstrap 5</span>
+                                <span class="skill-tag figma">Figma</span>
+                                <span class="skill-tag accessibility">A11y</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="team-card" data-aos="fade-up" data-aos-delay="300" data-tilt>
+                        <div class="team-image">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiM0ZmFjZmUiLz4KICAgIDx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj5CYWNrZW5kIERldjwvdGV4dD4KPC9zdmc+" alt="Backend Developer">
+                            <div class="team-overlay">
+                                <div class="team-social">
+                                    <a href="#" class="social-link" title="GitHub Profile"><i class="fab fa-github"></i></a>
+                                    <a href="#" class="social-link" title="LinkedIn Profile"><i class="fab fa-linkedin"></i></a>
+                                    <a href="#" class="social-link" title="Stack Overflow"><i class="fab fa-stack-overflow"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="team-info">
+                            <h4>Michael Rodriguez</h4>
+                            <p class="team-role">Backend Engineer & Database Architect</p>
+                            <p class="team-description">
+                                Database specialist with strong backend development skills. 
+                                Focused on performance optimization, data integrity, and scalable system design.
+                            </p>
+                            <div class="team-contributions">
+                                <h5><i class="fas fa-database"></i> Key Contributions:</h5>
+                                <ul>
+                                    <li>Database schema design and optimization</li>
+                                    <li>API development and data validation</li>
+                                    <li>Performance monitoring and query optimization</li>
+                                    <li>Backup and recovery system implementation</li>
+                                </ul>
+                            </div>
+                            <div class="team-skills">
+                                <span class="skill-tag database">Database Design</span>
+                                <span class="skill-tag api">API Development</span>
+                                <span class="skill-tag performance">Performance</span>
+                                <span class="skill-tag testing">Unit Testing</span>
+                                <span class="skill-tag docker">Docker</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-card" data-aos="fade-up" data-aos-delay="400" data-tilt>
+                        <div class="team-image">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICAgIDxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiNmZjZiNmIiLz4KICAgIDx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIj5RQSBFbmdpbmVlcjwvdGV4dD4KPC9zdmc+" alt="QA Engineer">
+                            <div class="team-overlay">
+                                <div class="team-social">
+                                    <a href="#" class="social-link" title="GitHub Profile"><i class="fab fa-github"></i></a>
+                                    <a href="#" class="social-link" title="LinkedIn Profile"><i class="fab fa-linkedin"></i></a>
+                                    <a href="#" class="social-link" title="Testing Blog"><i class="fas fa-blog"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="team-info">
+                            <h4>Emily Watson</h4>
+                            <p class="team-role">Quality Assurance Engineer</p>
+                            <p class="team-description">
+                                Meticulous tester with expertise in both manual and automated testing. 
+                                Ensured system reliability, security, and user experience quality.
+                            </p>
+                            <div class="team-contributions">
+                                <h5><i class="fas fa-bug"></i> Key Contributions:</h5>
+                                <ul>
+                                    <li>Comprehensive test case development and execution</li>
+                                    <li>Security vulnerability assessment and penetration testing</li>
+                                    <li>Cross-browser and device compatibility testing</li>
+                                    <li>User acceptance testing coordination</li>
+                                </ul>
+                            </div>
+                            <div class="team-skills">
+                                <span class="skill-tag testing">Manual Testing</span>
+                                <span class="skill-tag automation">Test Automation</span>
+                                <span class="skill-tag security">Security Testing</span>
+                                <span class="skill-tag selenium">Selenium</span>
+                                <span class="skill-tag postman">Postman</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Statistics -->
+                <div class="team-stats" data-aos="fade-up" data-aos-delay="500">
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>6 Months</h3>
+                                <p>Development Timeline</p>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-code-branch"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>500+</h3>
+                                <p>Git Commits</p>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-coffee"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>200+</h3>
+                                <p>Hours Invested</p>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>50+</h3>
+                                <p>Test Users</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Structure Section -->
+        <section id="project-structure" class="project-structure-section" data-scroll-section>
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <span class="section-tag">Architecture</span>
+                    <h2 class="section-title">Project Structure</h2>
+                    <p class="section-subtitle">
+                        Comprehensive overview of the OVS codebase organization and architectural components
+                    </p>
+                </div>
+                
+                <div class="structure-content">
+                    <!-- Directory Structure -->
+                    <div class="structure-overview" data-aos="fade-right">
+                        <h3><i class="fas fa-folder-tree"></i> Directory Structure</h3>
+                        <div class="directory-tree">
+                            <div class="tree-item root">
+                                <i class="fas fa-folder-open"></i> OVS/
+                                <div class="tree-children">
+                                    <div class="tree-item">
+                                        <i class="fas fa-folder"></i> admin/
+                                        <span class="tree-desc">Administrative panel and management tools</span>
+                                    </div>
+                                    <div class="tree-item">
+                                        <i class="fas fa-folder"></i> assets/
+                                        <div class="tree-children">
+                                            <div class="tree-item">
+                                                <i class="fas fa-folder"></i> css/ <span class="tree-desc">Stylesheets and themes</span>
+                                            </div>
+                                            <div class="tree-item">
+                                                <i class="fas fa-folder"></i> js/ <span class="tree-desc">JavaScript modules and libraries</span>
+                                            </div>
+                                            <div class="tree-item">
+                                                <i class="fas fa-folder"></i> images/ <span class="tree-desc">Static images and icons</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="tree-item">
+                                        <i class="fas fa-folder"></i> config/
+                                        <span class="tree-desc">Database and system configuration</span>
+                                    </div>
+                                    <div class="tree-item">
+                                        <i class="fas fa-folder"></i> includes/
+                                        <span class="tree-desc">Reusable PHP components and utilities</span>
+                                    </div>
+                                    <div class="tree-item">
+                                        <i class="fas fa-folder"></i> voter/
+                                        <span class="tree-desc">Voter interface and voting functionality</span>
+                                    </div>
+                                    <div class="tree-item">
+                                        <i class="fas fa-file-code"></i> index.php
+                                        <span class="tree-desc">Main application entry point</span>
+                                    </div>
+                                    <div class="tree-item">
+                                        <i class="fas fa-file-code"></i> login.php
+                                        <span class="tree-desc">Authentication and session management</span>
+                                    </div>
+                                    <div class="tree-item">
+                                        <i class="fas fa-file-code"></i> register.php
+                                        <span class="tree-desc">User registration and validation</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Core Components -->
+                    <div class="core-components" data-aos="fade-left">
+                        <h3><i class="fas fa-cubes"></i> Core Components</h3>
+                        <div class="components-grid">
+                            <div class="component-card">
+                                <div class="component-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <h4>Authentication System</h4>
+                                <p>Multi-layer security with traditional login, passkey authentication, and session management</p>
+                                <div class="component-files">
+                                    <span>login.php</span>
+                                    <span>register.php</span>
+                                    <span>passkey_auth.php</span>
+                                </div>
+                            </div>
+                            
+                            <div class="component-card">
+                                <div class="component-icon">
+                                    <i class="fas fa-vote-yea"></i>
+                                </div>
+                                <h4>Voting Engine</h4>
+                                <p>Secure ballot casting, vote validation, and real-time result processing</p>
+                                <div class="component-files">
+                                    <span>voter/vote.php</span>
+                                    <span>voter/ballot.php</span>
+                                    <span>includes/vote_handler.php</span>
+                                </div>
+                            </div>
+                            
+                            <div class="component-card">
+                                <div class="component-icon">
+                                    <i class="fas fa-users-cog"></i>
+                                </div>
+                                <h4>Admin Panel</h4>
+                                <p>Election management, user administration, and system monitoring</p>
+                                <div class="component-files">
+                                    <span>admin/dashboard.php</span>
+                                    <span>admin/manage_elections.php</span>
+                                    <span>admin/user_management.php</span>
+                                </div>
+                            </div>
+                            
+                            <div class="component-card">
+                                <div class="component-icon">
+                                    <i class="fas fa-database"></i>
+                                </div>
+                                <h4>Database Layer</h4>
+                                <p>MySQL integration with PDO, data validation, and transaction management</p>
+                                <div class="component-files">
+                                    <span>config/database.php</span>
+                                    <span>includes/db_functions.php</span>
+                                    <span>config/init.sql</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data Flow Section -->
+        <section id="data-flow" class="data-flow-section" data-scroll-section>
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <span class="section-tag">System Flow</span>
+                    <h2 class="section-title">Data Flow & Architecture</h2>
+                    <p class="section-subtitle">
+                        Understanding how data moves through the OVS system from user interaction to database storage
+                    </p>
+                </div>
+                
+                <div class="flow-content">
+                    <!-- Authentication Flow -->
+                    <div class="flow-diagram" data-aos="fade-up">
+                        <h3><i class="fas fa-sign-in-alt"></i> Authentication Flow</h3>
+                        <div class="flow-steps">
+                            <div class="flow-step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>User Access</h4>
+                                    <p>User visits login page or attempts to access protected resource</p>
+                                    <div class="step-tech">Frontend: HTML5 + JavaScript</div>
+                                </div>
+                            </div>
+                            <div class="flow-arrow"><i class="fas fa-arrow-right"></i></div>
+                            <div class="flow-step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>Credential Validation</h4>
+                                    <p>Server validates credentials against database or WebAuthn</p>
+                                    <div class="step-tech">Backend: PHP + PDO + WebAuthn API</div>
+                                </div>
+                            </div>
+                            <div class="flow-arrow"><i class="fas fa-arrow-right"></i></div>
+                            <div class="flow-step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>Session Creation</h4>
+                                    <p>Secure session established with role-based permissions</p>
+                                    <div class="step-tech">Security: CSRF + XSS Protection</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Voting Flow -->
+                    <div class="flow-diagram" data-aos="fade-up" data-aos-delay="200">
+                        <h3><i class="fas fa-vote-yea"></i> Voting Process Flow</h3>
+                        <div class="flow-steps">
+                            <div class="flow-step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Ballot Access</h4>
+                                    <p>Authenticated voter accesses available elections</p>
+                                    <div class="step-tech">UI: Bootstrap + Chart.js</div>
+                                </div>
+                            </div>
+                            <div class="flow-arrow"><i class="fas fa-arrow-right"></i></div>
+                            <div class="flow-step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>Vote Casting</h4>
+                                    <p>Secure vote submission with validation and encryption</p>
+                                    <div class="step-tech">Processing: AJAX + PHP Validation</div>
+                                </div>
+                            </div>
+                            <div class="flow-arrow"><i class="fas fa-arrow-right"></i></div>
+                            <div class="flow-step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>Database Storage</h4>
+                                    <p>Vote recorded with integrity checks and audit trail</p>
+                                    <div class="step-tech">Storage: MySQL + Transaction Management</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- System Architecture -->
+                    <div class="architecture-diagram" data-aos="fade-up" data-aos-delay="400">
+                        <h3><i class="fas fa-sitemap"></i> System Architecture</h3>
+                        <div class="architecture-layers">
+                            <div class="layer presentation-layer">
+                                <h4><i class="fas fa-desktop"></i> Presentation Layer</h4>
+                                <div class="layer-components">
+                                    <span class="component">HTML5 Semantic Markup</span>
+                                    <span class="component">CSS3 + Bootstrap Framework</span>
+                                    <span class="component">JavaScript ES2022</span>
+                                    <span class="component">Responsive Design</span>
+                                </div>
+                            </div>
+                            
+                            <div class="layer business-layer">
+                                <h4><i class="fas fa-cogs"></i> Business Logic Layer</h4>
+                                <div class="layer-components">
+                                    <span class="component">PHP 8.1+ Server-Side Logic</span>
+                                    <span class="component">Authentication & Authorization</span>
+                                    <span class="component">Voting Engine & Validation</span>
+                                    <span class="component">Security Middleware</span>
+                                </div>
+                            </div>
+                            
+                            <div class="layer data-layer">
+                                <h4><i class="fas fa-database"></i> Data Access Layer</h4>
+                                <div class="layer-components">
+                                    <span class="component">MySQL 8.0+ Database</span>
+                                    <span class="component">PDO Data Access</span>
+                                    <span class="component">Transaction Management</span>
+                                    <span class="component">Data Integrity & ACID Compliance</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Security Flow -->
+                    <div class="security-flow" data-aos="fade-up" data-aos-delay="600">
+                        <h3><i class="fas fa-shield-alt"></i> Security Implementation</h3>
+                        <div class="security-measures">
+                            <div class="security-item">
+                                <div class="security-icon">
+                                    <i class="fas fa-key"></i>
+                                </div>
+                                <h4>Input Validation</h4>
+                                <p>Server-side validation, SQL injection prevention, XSS protection</p>
+                            </div>
+                            <div class="security-item">
+                                <div class="security-icon">
+                                    <i class="fas fa-fingerprint"></i>
+                                </div>
+                                <h4>WebAuthn Integration</h4>
+                                <p>Passwordless authentication, biometric verification, FIDO2 compliance</p>
+                            </div>
+                            <div class="security-item">
+                                <div class="security-icon">
+                                    <i class="fas fa-lock"></i>
+                                </div>
+                                <h4>Session Security</h4>
+                                <p>CSRF tokens, secure cookies, session timeout, role-based access</p>
+                            </div>
+                            <div class="security-item">
+                                <div class="security-icon">
+                                    <i class="fas fa-audit"></i>
+                                </div>
+                                <h4>Audit Trail</h4>
+                                <p>Comprehensive logging, vote integrity, system monitoring</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section" data-scroll-section>
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <span class="section-tag">Get In Touch</span>
+                    <h2 class="section-title">Contact Information</h2>
+                    <p class="section-subtitle">
+                        Have questions about the OVS project? We'd love to hear from you.
+                    </p>
+                </div>
+                
+                <div class="contact-content">
+                    <div class="contact-info" data-aos="fade-right">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Email</h3>
+                                <p>ovs.project@example.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Phone</h3>
+                                <p>+1 (555) 123-4567</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Location</h3>
+                                <p>University Campus<br>Computer Science Department</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fab fa-github"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Repository</h3>
+                                <p><a href="#" target="_blank">github.com/ovs-project</a></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form" data-aos="fade-left">
+                        <form class="form">
+                            <div class="form-group">
+                                <input type="text" class="form-input" placeholder="Your Name" required>
+                                <label class="form-label">Name</label>
+                            </div>
+                            
+                            <div class="form-group">
+                                <input type="email" class="form-input" placeholder="Your Email" required>
+                                <label class="form-label">Email</label>
+                            </div>
+                            
+                            <div class="form-group">
+                                <input type="text" class="form-input" placeholder="Subject" required>
+                                <label class="form-label">Subject</label>
+                            </div>
+                            
+                            <div class="form-group">
+                                <textarea class="form-input" rows="5" placeholder="Your Message" required></textarea>
+                                <label class="form-label">Message</label>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary hvr-pulse-grow">
+                                <i class="fas fa-paper-plane"></i>
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer" data-scroll-section>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <div class="footer-logo">
+                            <img src="assets/images/OVS.png" alt="OVS Logo">
+                            <span>OVS</span>
+                        </div>
+                        <p>Modern Online Voting System - Secure, Reliable, Accessible</p>
+                        <div class="social-links">
+                            <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h3>Quick Links</h3>
+                        <ul>
+                            <li><a href="#about">About</a></li>
+                            <li><a href="#features">Features</a></li>
+                            <li><a href="#tech-stack">Technology</a></li>
+                            <li><a href="#gallery">Gallery</a></li>
+                            <li><a href="#team">Team</a></li>
+                            <li><a href="#project-structure">Structure</a></li>
+                            <li><a href="#data-flow">Data Flow</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h3>Resources</h3>
+                        <ul>
+                            <li><a href="#">Documentation</a></li>
+                            <li><a href="#">API Reference</a></li>
+                            <li><a href="#">Support</a></li>
+                            <li><a href="#">Downloads</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h3>Contact</h3>
+                        <ul>
+                            <li><i class="fas fa-envelope"></i> ovs.project@example.com</li>
+                            <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                            <li><i class="fas fa-map-marker-alt"></i> University Campus</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="footer-bottom">
+                    <p>&copy; 2024 OVS Project. All rights reserved. | Built with ❤️ for digital democracy</p>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Locomotive Scroll -->
+    <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.js"></script>
+    
+    <!-- AOS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- GLightbox -->
+    <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+    
+    <!-- Vanilla Tilt -->
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.0/dist/vanilla-tilt.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="presentation-script.js"></script>
+</body>
+</html>
