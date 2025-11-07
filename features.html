@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iVote Feature Showcase</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #111827;
+      --muted: #94a3b8;
+      --primary: #60a5fa;
+      --accent: #34d399;
+      --ring: #1f2937;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background: var(--bg); color: #e5e7eb; }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 24px; }
+    .hero { padding: 28px 24px; border-radius: 16px; background: linear-gradient(135deg, #1f2937 0%, #0b1222 100%); border: 1px solid var(--ring); }
+    .hero h1 { margin: 0 0 8px; font-size: 28px; }
+    .hero p { margin: 6px 0 0; color: var(--muted); }
+    .nav { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+    .pill { display: inline-block; padding: 8px 12px; border-radius: 999px; background: #0b1222; border: 1px solid var(--ring); }
+    .section { margin-top: 24px; }
+    .section h2 { font-size: 22px; margin: 4px 0 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .card { background: var(--card); border: 1px solid var(--ring); border-radius: 12px; padding: 14px; }
+    .card h3 { margin: 0 0 6px; font-size: 18px; }
+    .card p { margin: 6px 0 10px; color: var(--muted); }
+    .links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--ring); background: #0b1222; color: #e5e7eb; }
+    .btn:hover { border-color: #374151; }
+    .tag { font-size: 12px; color: #10b981; margin-left: 6px; }
+    .footer { margin: 30px 0 10px; color: var(--muted); font-size: 13px; }
+  </style>
+  <link rel="icon" href="assets/images/favicon-32x32.png" />
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <h1>iVote Feature Showcase</h1>
+      <p>Explore the system’s core pages and capabilities. Use the links below to open live pages in this instance.</p>
+      <div class="nav">
+        <a class="pill" href="index.php">Landing</a>
+        <a class="pill" href="login.php">Login</a>
+        <a class="pill" href="register.php">Register</a>
+        <a class="pill" href="admin/index.php">Admin</a>
+        <a class="pill" href="user/index.php">Voter</a>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Core Pages</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Landing Page <span class="tag">index.php</span></h3>
+          <p>Entry point that initializes the database and routes users by role. Shows active elections overview.</p>
+          <div class="links">
+            <a class="btn" href="index.php">Open Landing</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Login Page <span class="tag">login.php</span></h3>
+          <p>Authentication form with secure sessions and CSRF protection. Redirects by role after login.</p>
+          <div class="links">
+            <a class="btn" href="login.php">Open Login</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Registration Page <span class="tag">register.php</span></h3>
+          <p>Self-service signup with profile fields like college and year/section, stored via PDO.</p>
+          <div class="links">
+            <a class="btn" href="register.php">Open Registration</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Admin Features</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Admin Dashboard</h3>
+          <p>Overview of elections, candidates, and quick actions for management.</p>
+          <div class="links">
+            <a class="btn" href="admin/index.php">Open Admin</a>
+            <a class="btn" href="admin/dashboard.php">Open Dashboard</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Election Management</h3>
+          <p>Create and edit elections with types (CSC, ColSC, ClassSC), schedules, and optional passkeys.</p>
+          <div class="links">
+            <a class="btn" href="admin/elections.php">Manage Elections</a>
+            <a class="btn" href="admin/create_election.php">Create Election</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Positions</h3>
+          <p>Define positions per election, set max votes and display order. Enforced unique names per election.</p>
+          <div class="links">
+            <a class="btn" href="admin/manage_positions.php">Manage Positions</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Candidates</h3>
+          <p>Add and edit candidates with photo, platform, and slogan. Supports duplicate names when required.</p>
+          <div class="links">
+            <a class="btn" href="admin/manage_candidates.php">Manage Candidates</a>
+            <a class="btn" href="admin/add_candidate.php">Add Candidate</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Results & Export</h3>
+          <p>View election results and export to CSV/PDF for reporting.</p>
+          <div class="links">
+            <a class="btn" href="admin/election_results.php">Election Results</a>
+            <a class="btn" href="admin/export_results.php">Export Results</a>
+            <a class="btn" href="admin/export_pdf.php">Export PDF</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Voter Features</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Voter Dashboard</h3>
+          <p>Personalized view of active elections and participation status.</p>
+          <div class="links">
+            <a class="btn" href="user/index.php">Open Voter Dashboard</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Elections Listing</h3>
+          <p>Browse available elections and view candidate counts and schedules.</p>
+          <div class="links">
+            <a class="btn" href="user/elections.php">View Elections</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Voting Workflow</h3>
+          <p>Secure voting process with validations and transaction-safe inserts.</p>
+          <div class="links">
+            <a class="btn" href="user/vote.php">Open Voting</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Security & System</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Security</h3>
+          <p>CSRF tokens, secure sessions, rate limiting, and input sanitization across forms.</p>
+          <div class="links">
+            <a class="btn" href="login.php">Try Login</a>
+            <a class="btn" href="register.php">Try Registration</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Initialization & Migrations</h3>
+          <p>Automatic DB initialization on first visit; runtime migrations keep schemas aligned.</p>
+          <div class="links">
+            <a class="btn" href="index.php">Re-run Init</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="footer">Tip: Admin access may be required for management pages. Use the seeded admin account if provided by your environment.</p>
+  </div>
+</body>
+</html>
